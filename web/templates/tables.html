@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>DB Tables</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>📊 Database Tables</h1>
+        
+        {% if not table %}
+        <ul class="table-list">
+            {% for table in tables %}
+            <li><a href="/table/{{ table }}" class="table-link">{{ table }}</a></li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        
+        <div class="back-link">
+            <a href="/">← Back to Tables</a>
+        </div>
+        
+        <h2>{{ table | title }} Table</h2>
+        
+        <!-- Filters -->
+        <form method="GET" class="filter-form">
+            <input type="hidden" name="table" value="{{ table }}">
+            <input type="hidden" name="sort" value="{{ sort }}">
+            <input type="hidden" name="order" value="{{ order }}">
+            {% for col in columns %}
+            <input type="text" 
+                   name="filter_{{ col.column_name }}" 
+                   placeholder="{{ col.column_name }}" 
+                   value="{{ filters[col.column_name] or '' }}"
+                   class="filter-input">
+            {% endfor %}
+            <button type="submit" class="filter-btn">Filter</button>
+            {% if filters %}
+            <a href="/table/{{ table }}" class="clear-btn">Clear</a>
+            {% endif %}
+        </form>
+        
+        <!-- Table -->
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        {% for col in columns %}
+                        <th>
+                            <a href="?sort={{ col.column_name }}&order={% if sort == col.column_name and order == 'asc' %}desc{% else %}asc{% endif %}{% for k,v in filters.items() %}&filter_{{ k }}={{ v }}{% endfor %}" 
+                               class="sort-header">
+                                {{ col.column_name }}
+                                {% if sort == col.column_name %}
+                                    {% if order == 'asc' %} ↑{% else %} ↓{% endif %}
+                                {% endif %}
+                            </a>
+                        </th>
+                        {% endfor %}
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in data %}
+                    <tr>
+                        {% for col in columns %}
+                        <td>{{ row[col.column_name] or '' }}</td>
+                        {% endfor %}
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- Pagination -->
+        {% set total_pages = (total / 20)|int + 1 %}
+        <div class="pagination">
+            {% if page > 1 %}
+                <a href="?page=1&sort={{ sort }}&order={{ order }}{% for k,v in filters.items() %}&filter_{{ k }}={{ v }}{% endfor %}">First</a>
+                <a href="?page={{ page-1 }}&sort={{ sort }}&order={{ order }}{% for k,v in filters.items() %}&filter_{{ k }}={{ v }}{% endfor %}">Prev</a>
+            {% endif %}
+            
+            <span>Page {{ page }} of {{ total_pages }} ({{ total }} rows)</span>
+            
+            {% if page < total_pages %}
+                <a href="?page={{ page+1 }}&sort={{ sort }}&order={{ order }}{% for k,v in filters.items() %}&filter_{{ k }}={{ v }}{% endfor %}">Next</a>
+                <a href="?page={{ total_pages }}&sort={{ sort }}&order={{ order }}{% for k,v in filters.items() %}&filter_{{ k }}={{ v }}{% endfor %}">Last</a>
+            {% endif %}
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
