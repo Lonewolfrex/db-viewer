@@ -1,6 +1,13 @@
-FROM python:3.12-slim
+FROM python:3.11-slim
+
 WORKDIR /app
 COPY requirements.txt .
-RUN pip install -r requirements.txt
+RUN pip install --no-cache-dir -r requirements.txt
 COPY . .
+
+# 🔥 Ensure confluent-kafka installed
+RUN pip show confluent-kafka || pip install confluent-kafka
+
+EXPOSE 5000
 CMD ["python", "app.py"]
+

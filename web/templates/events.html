@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>🔴 Live Kafka Events</title>
+    <meta http-equiv="refresh" content="3">  <!-- 🔥 REFRESH EVERY 3s -->
+    <style>
+        body { font-family: Arial; margin: 40px; background: #1a1a1a; color: white; }
+        .container { max-width: 1000px; margin: 0 auto; }
+        .event-card { 
+            background: #2d2d2d; padding: 20px; margin: 15px 0; 
+            border-radius: 8px; border-left: 5px solid #28a745;
+        }
+        .event-create { border-left-color: #28a745; }
+        .event-update { border-left-color: #ffc107; }
+        .event-delete { border-left-color: #dc3545; }
+        .event-header { font-size: 1.2em; margin-bottom: 10px; }
+        .btn { background: #007bff; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; margin-right: 10px; }
+        pre { background: #1e1e1e; padding: 10px; border-radius: 4px; font-size: 0.9em; margin-top: 10px; }
+        .live-indicator { color: #28a745; font-weight: bold; animation: blink 1s infinite; }
+        @keyframes blink { 0%, 50% { opacity: 1; } 51%, 100% { opacity: 0.3; } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔴 <span class="live-indicator">LIVE</span> Kafka Events <small>(Refreshes every 3s)</small></h1>
+        <a href="/" class="btn">📋 Tables</a>
+        <a href="/table/users" class="btn">👥 Users</a>
+        <a href="/kafka-test" class="btn">🧪 Test Event</a>
+        
+        {% if events %}
+            {% for event in events %}
+            <div class="event-card event-{{ event.operation|lower }}">
+                <div class="event-header">
+                    <strong style="color: #28a745;">{{ event.operation }}</strong> 
+                    <span style="background: #007bff; padding: 2px 8px; border-radius: 3px;">{{ event.table }}</span>
+                    <small>ID: {{ event.record_id }}</small>
+                    <small style="float: right;">{{ event.timestamp }}</small>
+                </div>
+                <pre>{{ event.data }}</pre>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div style="text-align: center; padding: 40px; color: #888;">
+                <h2>🚀 No events yet...</h2>
+                <p><a href="/table/users">Add a user in Users table!</a></p>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
