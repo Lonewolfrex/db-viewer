@@ -1,0 +1,28 @@
+:root {
+    --primary: #2c3e50; --secondary: #34495e; --accent: #3498db;
+    --success: #27ae60; --warning: #f39c12; --danger: #e74c3c;
+    --shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.library-container { margin-top: 80px; min-height: 100vh; background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); }
+.hero-section { background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%); color: white; box-shadow: var(--shadow); border-radius: 0 0 30px 30px; }
+.bg-gradient-primary { background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%); box-shadow: var(--shadow); }
+.active-nav { background: rgba(255,255,255,0.2); border-radius: 25px; padding: 0.5rem 1.5rem; }
+
+.card { border: none; border-radius: 20px; box-shadow: var(--shadow); transition: all 0.3s ease; }
+.card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.3); }
+.card-header { background: linear-gradient(135deg, var(--accent) 0%, #2980b9 100%); color: white; font-weight: 600; border-radius: 20px 20px 0 0 !important; }
+
+.event-card { margin-bottom: 2rem; }
+.event-create { border-left: 6px solid var(--success); }
+.event-update { border-left: 6px solid var(--warning); }
+.event-delete { border-left: 6px solid var(--danger); }
+.event-header { background: linear-gradient(135deg, rgba(52,152,219,0.1) 0%, rgba(52,73,94,0.1) 100%); padding: 1.5rem; border-bottom: 1px solid rgba(0,0,0,0.1); }
+
+.table-container { background: white; border-radius: 20px; padding: 2rem; box-shadow: var(--shadow); margin-bottom: 2rem; }
+.btn-primary { background: linear-gradient(135deg, var(--accent) 0%, #2980b9 100%); border: none; border-radius: 25px; padding: 0.75rem 2rem; font-weight: 500; transition: all 0.3s ease; }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(52,152,219,0.4); }
+
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+.animate-fade-in { animation: fadeInUp 0.8s ease-out; }
+.footer { background: linear-gradient(135deg, #1a252f 0%, var(--primary) 100%); }

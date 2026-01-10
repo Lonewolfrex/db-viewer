@@ -1,50 +1,39 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>🔴 Live Kafka Events</title>
-    <meta http-equiv="refresh" content="3">  <!-- 🔥 REFRESH EVERY 3s -->
-    <style>
-        body { font-family: Arial; margin: 40px; background: #1a1a1a; color: white; }
-        .container { max-width: 1000px; margin: 0 auto; }
-        .event-card { 
-            background: #2d2d2d; padding: 20px; margin: 15px 0; 
-            border-radius: 8px; border-left: 5px solid #28a745;
-        }
-        .event-create { border-left-color: #28a745; }
-        .event-update { border-left-color: #ffc107; }
-        .event-delete { border-left-color: #dc3545; }
-        .event-header { font-size: 1.2em; margin-bottom: 10px; }
-        .btn { background: #007bff; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; margin-right: 10px; }
-        pre { background: #1e1e1e; padding: 10px; border-radius: 4px; font-size: 0.9em; margin-top: 10px; }
-        .live-indicator { color: #28a745; font-weight: bold; animation: blink 1s infinite; }
-        @keyframes blink { 0%, 50% { opacity: 1; } 51%, 100% { opacity: 0.3; } }
-    </style>
-</head>
-<body>
-    <div class="container">
-        <h1>🔴 <span class="live-indicator">LIVE</span> Kafka Events <small>(Refreshes every 3s)</small></h1>
-        <a href="/" class="btn">📋 Tables</a>
-        <a href="/table/users" class="btn">👥 Users</a>
-        <a href="/kafka-test" class="btn">🧪 Test Event</a>
-        
-        {% if events %}
-            {% for event in events %}
-            <div class="event-card event-{{ event.operation|lower }}">
-                <div class="event-header">
-                    <strong style="color: #28a745;">{{ event.operation }}</strong> 
-                    <span style="background: #007bff; padding: 2px 8px; border-radius: 3px;">{{ event.table }}</span>
-                    <small>ID: {{ event.record_id }}</small>
-                    <small style="float: right;">{{ event.timestamp }}</small>
+{% extends "base.html" %}
+{% block hero_title %}⚡ Live Events{% endblock %}
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="table-container">
+                <div class="d-flex justify-content-between mb-4">
+                    <h2 class="h3 fw-bold text-primary"><i class="fas fa-bolt me-2"></i>Live Kafka Events</h2>
+                    <a href="/" class="btn btn-primary">← Tables</a>
                 </div>
-                <pre>{{ event.data }}</pre>
+                
+                {% if events %}
+                    {% for event in events %}
+                    <div class="card event-card event-{{ event.operation|lower }} mb-4">
+                        <div class="event-header">
+                            <h5 class="mb-0">
+                                <span class="badge bg-success">{{ event.operation }}</span> {{ event.table|title }}
+                                <small class="text-muted ms-2">ID: {{ event.record_id }}</small>
+                            </h5>
+                            <small>{{ event.timestamp }}</small>
+                        </div>
+                        <div class="card-body">
+                            <pre class="bg-light p-3 rounded">{{ event.data }}</pre>
+                        </div>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="text-center py-5">
+                        <i class="fas fa-bolt display-1 text-muted mb-4"></i>
+                        <h3>No events yet</h3>
+                        <a href="/table/users" class="btn btn-primary btn-lg mt-3">Add First Record</a>
+                    </div>
+                {% endif %}
             </div>
-            {% endfor %}
-        {% else %}
-            <div style="text-align: center; padding: 40px; color: #888;">
-                <h2>🚀 No events yet...</h2>
-                <p><a href="/table/users">Add a user in Users table!</a></p>
-            </div>
-        {% endif %}
+        </div>
     </div>
-</body>
-</html>
+</div>
+{% endblock %}
