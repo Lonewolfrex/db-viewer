@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head><title>{{ table }} - CRUD</title><link rel="stylesheet" href="/static/style.css"></head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>📋 {{ table | title }} Table</h1>
+        <a href="/table/{{ table }}/add" class="btn btn-primary">➕ Add Record</a>
+        <a href="/" class="btn btn-secondary">← Back to Tables</a>
+    </div>
+
+    <!-- Filters -->
+    <form method="GET" class="filter-form">
+        {% for col in columns %}
+        <input type="text" name="filter_{{ col.column_name }}" placeholder="{{ col.column_name }}" 
+               value="{{ filters[col.column_name] or '' }}" class="filter-input">
+        {% endfor %}
+        <button type="submit" class="btn btn-info">🔍 Filter</button>
+        {% if filters %}
+        <a href="/table/{{ table }}" class="btn btn-secondary">✨ Clear</a>
+        {% endif %}
+    </form>
+
+    <!-- Data Table -->
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    {% for col in columns %}
+                    <th>
+                        <a href="?sort={{ col.column_name }}&order={% if sort == col.column_name and order == 'asc' %}desc{% else %}asc{% endif %}{% for k,v in filters.items() %}&filter_{{ k }}={{ v }}{% endfor %}" class="sort-header">
+                            {{ col.column_name }}
+                            {% if sort == col.column_name %}
+                                {% if order == 'asc' %} ↑{% else %} ↓{% endif %}
+                            {% endif %}
+                        </a>
+                    </th>
+                    {% endfor %}
+                    <th style="width: 150px;">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in data %}
+                <tr>
+                    {% for col in columns %}
+                    <td>{{ row[col.column_name] or '' }}</td>
+                    {% endfor %}
+                    <td>
+                        <a href="/table/{{ table }}/{{ row.id }}/edit" class="btn btn-sm btn-warning">✏️ Edit</a>
+                        <form method="POST" action="/table/{{ table }}/{{ row.id }}/delete" style="display:inline;" onsubmit="return confirm('Delete this record?')">
+                            <button type="submit" class="btn btn-sm btn-danger">🗑️ Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Pagination -->
+    {% set total_pages = ((total / 20)|int + 1) %}
+    <div class="pagination">
+        Page {{ page }} of {{ total_pages }} ({{ total }} total rows)
+        {% if page > 1 %}
+        <a href="?page=1&sort={{ sort }}&order={{ order }}{% for k,v in filters.items() %}&filter_{{ k }}={{ v }}{% endfor %}" class="btn btn-sm">First</a>
+        <a href="?page={{ page-1 }}&sort={{ sort }}&order={{ order }}{% for k,v in filters.items() %}&filter_{{ k }}={{ v }}{% endfor %}" class="btn btn-sm">Prev</a>
+        {% endif %}
+        {% if page < total_pages %}
+        <a href="?page={{ page+1 }}&sort={{ sort }}&order={{ order }}{% for k,v in filters.items() %}&filter_{{ k }}={{ v }}{% endfor %}" class="btn btn-sm">Next</a>
+        <a href="?page={{ total_pages }}&sort={{ sort }}&order={{ order }}{% for k,v in filters.items() %}&filter_{{ k }}={{ v }}{% endfor %}" class="btn btn-sm">Last</a>
+        {% endif %}
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+            <div class="alert alert-{{ 'success' if category == 'success' else 'error' }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+</div>
+</body>
+</html>

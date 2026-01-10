@@ -3,3 +3,30 @@ th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
 th { background-color: #f2f2f2; cursor: pointer; }
 tr:nth-child(even) { background-color: #f9f9f9; }
 input { margin: 5px; padding: 5px; }
+
+.events-container {
+    max-height: 70vh;
+    overflow-y: auto;
+    margin-top: 20px;
+}
+
+.event-card {
+    border-left: 4px solid #007bff;
+    padding: 15px;
+    margin-bottom: 10px;
+    background: #f8f9fa;
+    border-radius: 5px;
+}
+
+.event-create { border-left-color: #28a745; }
+.event-update { border-left-color: #ffc107; }
+.event-delete { border-left-color: #dc3545; }
+
+.event-header { font-size: 1.1em; margin-bottom: 10px; }
+.event-table { 
+    background: #e9ecef; 
+    padding: 2px 8px; 
+    border-radius: 3px; 
+    font-size: 0.9em;
+    margin: 0 10px;
+}
